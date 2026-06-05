@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>火锅宴会菜式选择</title>
+  <meta name="description" content="用于火锅宴会邀请、菜式选择、提交统计和采购清单汇总的 GitHub Pages 静态网页。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Hotpot Party Planner</p>
+      <h1>火锅宴会菜式选择</h1>
+      <p class="subtitle">邀请宾客登录选择菜式，主人查看汇总并按采购清单准备食材。</p>
+    </div>
+    <div class="hero-card">
+      <span id="storageStatus" class="status-pill">本地演示模式</span>
+      <p>已提交人数</p>
+      <strong id="submissionCount">0</strong>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel guest-panel">
+      <div class="section-title">
+        <h2>1. 登录 / 选择参加人</h2>
+        <p>请输入姓名，选择是否参加，并勾选想吃的火锅菜式。</p>
+      </div>
+
+      <form id="guestForm" class="form-grid">
+        <label>
+          你的姓名
+          <input id="guestName" name="guestName" type="text" placeholder="例如：小玲" required />
+        </label>
+
+        <label>
+          是否参加
+          <select id="attendance" name="attendance">
+            <option value="参加">参加</option>
+            <option value="不参加">不参加</option>
+            <option value="待定">待定</option>
+          </select>
+        </label>
+
+        <label>
+          人数
+          <input id="headcount" name="headcount" type="number" min="1" value="1" />
+        </label>
+
+        <label>
+          口味偏好
+          <select id="spiceLevel" name="spiceLevel">
+            <option value="不辣">不辣</option>
+            <option value="微辣">微辣</option>
+            <option value="中辣">中辣</option>
+            <option value="特辣">特辣</option>
+          </select>
+        </label>
+
+        <label class="full">
+          忌口 / 备注
+          <textarea id="notes" name="notes" rows="3" placeholder="例如：不吃香菜、海鲜过敏、想要鸳鸯锅"></textarea>
+        </label>
+
+        <div class="full menu-toolbar">
+          <input id="menuSearch" type="search" placeholder="搜索菜式，例如：牛肉、丸子、蔬菜" />
+          <div class="category-tabs" id="categoryTabs"></div>
+        </div>
+
+        <div id="menuList" class="menu-list full"></div>
+
+        <button class="primary full" type="submit">提交我的选择</button>
+      </form>
+    </section>
+
+    <aside class="panel summary-panel">
+      <div class="section-title">
+        <h2>2. 主人汇总</h2>
+        <p>适合采购前查看总人数、菜式票数和采购建议。</p>
+      </div>
+
+      <div class="stats">
+        <div><span>参加</span><strong id="attendingCount">0</strong></div>
+        <div><span>待定</span><strong id="maybeCount">0</strong></div>
+        <div><span>不参加</span><strong id="declinedCount">0</strong></div>
+      </div>
+
+      <h3>采购清单建议</h3>
+      <div id="shoppingList" class="shopping-list"></div>
+
+      <h3>宾客提交记录</h3>
+      <div id="responses" class="responses"></div>
+
+      <div class="actions">
+        <button id="exportCsv" type="button">导出 CSV</button>
+        <button id="exportJson" type="button">导出 JSON</button>
+        <button id="clearData" class="danger" type="button">清空本地数据</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>部署到 GitHub Pages 后，把页面链接发给宾客即可。</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
